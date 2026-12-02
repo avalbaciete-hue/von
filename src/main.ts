@@ -6,11 +6,12 @@ import * as dotenv from 'dotenv';
 async function bootstrap() {
   dotenv.config();
   const app = await NestFactory.create(AppModule);
-  const port = Number(process.env.PORT);
+  const port = Number(process.env.PORT) || 3001;
   app.enableCors();
-  // await app.listen(+port);
 
-  app.getHttpAdapter().get('/', (req, res) => res.send({ message: 'Server Running Successfully!' }));
+  app.getHttpAdapter().get('/', (req, res) =>
+    res.send({ message: 'Server Running Successfully!' }),
+  );
 
   await app.listen(port, '0.0.0.0');
   console.log(`Server listening on http://localhost:${port}`);
