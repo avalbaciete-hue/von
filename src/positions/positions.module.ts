@@ -1,21 +1,11 @@
 import { Module } from '@nestjs/common';
-import { DatabaseModule } from './database/database.module';
-import { UsersModule } from './users/users.module';
-import { AuthModule } from './auth/auth.module';
-import { TrainersModule } from './trainers/trainers.module';
-import { MembershipTypesModule } from './membership-types/membership-types.module';
-import { FitnessClassesModule } from './fitness-classes/fitness-classes.module';
-import { PositionsModule } from './positions/positions.module';
+import { DatabaseModule } from '../database/database.module';
+import { PositionsController } from './positions.controller';
+import { PositionsService } from './positions.service';
 
 @Module({
-  imports: [
-    DatabaseModule,
-    UsersModule,
-    AuthModule,
-    TrainersModule,
-    MembershipTypesModule,
-    FitnessClassesModule,
-    PositionsModule,
-  ],
+  imports: [DatabaseModule],
+  controllers: [PositionsController],
+  providers: [PositionsService],
 })
-export class AppModule {}
+export class PositionsModule {}
